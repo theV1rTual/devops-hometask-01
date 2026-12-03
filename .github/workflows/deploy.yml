@@ -20,7 +20,7 @@ jobs:
           - services: front
             build_args: '--build-arg VITE_API_URL'
     steps:
-      - uses: actions/checkout@4
+      - uses: actions/checkout@v4
 
       - name: Вход в Docker hub
         run: docker login -u ${{ secrets.DOCKER_USER }} -p ${{ secrets.DOCKER_PASS }}
@@ -61,7 +61,7 @@ jobs:
     needs: [deploy]
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@4
+      - uses: actions/checkout@v4
       - name: Smoke
         env:
           E2E_BASE_URL: ${{ vars.VITE_API_URL }}
