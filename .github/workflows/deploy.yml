@@ -27,10 +27,12 @@ jobs:
 
       - name: Build and Push образа
         env:
-          IMAGE_SHA: ${{ secrets.DOCKER_USER }}/backend:sha-${{ github.sha }}
-          IMAGE_LATEST: ${{ secrets.DOCKER_USER }}/backend:latest
-        run: | 
-          docker build -t $IMAGE_SHA -t IMAGE_LATEST ./${{ matrix.services }}/
+          IMAGE_SHA: ${{ secrets.DOCKER_USER }}/todo-${{ matrix.services }}:sha-${{ github.sha }}
+          IMAGE_LATEST: ${{ secrets.DOCKER_USER }}/todo-${{ matrix.services }}:latest
+          BUILD_ARGS: ${{ matrix.build_args }}
+          VITE_API_URL: ${{ vars.VITE_API_URL }}
+        run: |
+          docker build $BUILD_ARGS -t "$IMAGE_SHA" -t "$IMAGE_LATEST" ./${{ matrix.services }}/
           docker push $IMAGE_SHA
           docker push $IMAGE_LATEST
           echo "image_sha=$IMAGE_SHA" >> $GITHUB_OUTPUT 
