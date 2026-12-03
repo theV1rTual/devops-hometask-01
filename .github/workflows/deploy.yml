@@ -49,11 +49,11 @@ jobs:
           username: ${{ secrets.SSH_USER }}
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           script: |
-            cd /var/www/myapp
-            
-            #Обновляем DOCKER_IMAGE в .env на конкретный SHA коммита
+            set -e
+            cd ~/myapp
+
             sed -i "s|^APP_VERSION=.*|APP_VERSION=sha-${{ github.sha }}|" .env.development.compose
-            
+
             docker compose --env-file .env.development.compose pull back front
             docker compose --env-file .env.development.compose up -d --no-deps back front
 
